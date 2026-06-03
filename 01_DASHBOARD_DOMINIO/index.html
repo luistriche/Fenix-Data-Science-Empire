@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA FÉNIX V2 - DOMINIO</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #161616;
+            --accent-color: #00f2ff;
+            --text-color: #e0e0e0;
+            --success-color: #00ff88;
+            --border-color: #333;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px var(--accent-color);
+        }
+        .subtitle {
+            font-style: italic;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+        .metric {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .progress-container {
+            background-color: #333;
+            border-radius: 10px;
+            height: 15px;
+            width: 100%;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background-color: var(--accent-color);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+        button {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+        .footer {
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>SISTEMA FÉNIX V2</h1>
+    <div class="subtitle">Optimización de Hiperparámetros de Vida</div>
+
+    <div class="grid">
+        <!-- Proyectos -->
+        <div class="card">
+            <h2>📁 Proyectos (45d)</h2>
+            <div class="metric" id="proj-days">0/45</div>
+            <div class="progress-container">
+                <div id="proj-bar" class="progress-bar"></div>
+            </div>
+            <button onclick="addProject()">Registrar Despliegue</button>
+            <button style="border-color: #ff4444; color: #ff4444;" onclick="removeLastProject()">Deshacer Último</button>
+        </div>
+
+        <!-- Embudo Pro -->
+        <div class="card">
+            <h2>💼 Embudo Pro</h2>
+            <div class="metric" id="app-count">0</div>
+            <div style="margin-bottom: 10px;">Tasa Conv: <span id="conv-rate">0%</span></div>
+            <div style="display: flex; gap: 5px;">
+                <button style="flex: 1;" onclick="updateMetric('apps', 1)">+ Aplicación</button>
+                <button style="flex: 1; border-color: #ff4444; color: #ff4444;" onclick="updateMetric('apps', -1)">− Aplicación</button>
+            </div>
+            <div style="display: flex; gap: 5px; margin-top: 5px;">
+                <button style="flex: 1;" onclick="updateMetric('int', 1)">+ Entrevista</button>
+                <button style="flex: 1; border-color: #ff4444; color: #ff4444;" onclick="updateMetric('int', -1)">− Entrevista</button>
+            </div>
+        </div>
+
+        <!-- Enfoque -->
+        <div class="card">
+            <h2>📚 Enfoque (12h/sem)</h2>
+            <div class="metric" id="study-hours">0/12</div>
+            <div class="progress-container">
+                <div id="study-bar" class="progress-bar"></div>
+            </div>
+            <div style="display: flex; gap: 5px;">
+                <button style="flex: 1;" onclick="updateMetric('study', 1)">Añadir Hora</button>
+                <button style="flex: 1; border-color: #ff4444; color: #ff4444;" onclick="updateMetric('study', -1)">Quitar Hora</button>
+            </div>
+            <button style="border-color: #ff4444; color: #ff4444; margin-top: 5px;" onclick="resetStudy()">Reset Semanal</button>
+        </div>
+
+        <!-- Núcleo -->
+        <div class="card">
+            <h2>❤️ Núcleo Familiar</h2>
+            <div class="metric" id="family-days">0</div>
+            <div id="family-status" style="margin-bottom: 10px; font-size: 0.9rem;"></div>
+            <button id="family-btn" onclick="addFamilyDay()">Marcar Día Sin Pantallas</button>
+            <button id="family-undo-btn" style="border-color: #ff4444; color: #ff4444; margin-top: 5px;" onclick="removeLastFamilyDay()">Deshacer Último</button>
+        </div>
+    </div>
+
+    <div class="footer">SISTEMA OPERATIVO DE VIDA V2.0 | DATA-DRIVEN SUCCESS</div>
+
+    <script>
+        let data = JSON.parse(localStorage.getItem('fenix_data')) || {
+            projects: [],
+            apps: 0,
+            int: 0,
+            study: 0,
+            family: []
+        };
+
+        function save() {
+            localStorage.setItem('fenix_data', JSON.stringify(data));
+            updateUI();
+        }
+
+        function updateMetric(key, val) {
+            data[key] += val;
+            if (data[key] < 0) data[key] = 0; // Evitar valores negativos
+            save();
+        }
+
+        function addProject() {
+            data.projects.push(new Date().toISOString().split('T')[0]);
+            save();
+        }
+
+        function removeLastProject() {
+            if (data.projects.length > 0) {
+                data.projects.pop();
+                save();
+            }
+        }
+
+        function resetStudy() {
+            data.study = 0;
+            save();
+        }
+
+        function addFamilyDay() {
+            const today = new Date().toISOString().split('T')[0];
+            if (!data.family.includes(today)) {
+                data.family.push(today);
+                save();
+            }
+        }
+
+        function removeLastFamilyDay() {
+            if (data.family.length > 0) {
+                data.family.pop();
+                save();
+            }
+        }
+
+        function updateUI() {
+            // Proyectos
+            if (data.projects.length > 0) {
+                const last = new Date(data.projects[data.projects.length - 1]);
+                const diff = Math.floor((new Date() - last) / (1000 * 60 * 60 * 24));
+                document.getElementById('proj-days').innerText = diff + '/45';
+                document.getElementById('proj-bar').style.width = Math.min((diff / 45) * 100, 100) + '%';
+            } else {
+                document.getElementById('proj-days').innerText = '0/45';
+                document.getElementById('proj-bar').style.width = '0%';
+            }
+
+            // Embudo
+            document.getElementById('app-count').innerText = data.apps;
+            const rate = data.apps > 0 ? ((data.int / data.apps) * 100).toFixed(1) : 0;
+            document.getElementById('conv-rate').innerText = rate + '%';
+
+            // Estudio
+            document.getElementById('study-hours').innerText = data.study + '/12';
+            document.getElementById('study-bar').style.width = Math.min((data.study / 12) * 100, 100) + '%';
+
+            // Familia
+            document.getElementById('family-days').innerText = data.family.length;
+            const today = new Date().toISOString().split('T')[0];
+            const btn = document.getElementById('family-btn');
+            const undoBtn = document.getElementById('family-undo-btn'); // Nuevo
+            
+            if (data.family.includes(today)) {
+                document.getElementById('family-status').innerText = "¡Día de conexión completado!";
+                document.getElementById('family-status').style.color = "var(--success-color)";
+                btn.style.display = "none";
+            } else {
+                document.getElementById('family-status').innerText = "";
+                btn.style.display = "block";
+            }
+            
+            // Mostrar botón Deshacer solo si hay días registrados
+            if (data.family.length > 0) {
+                undoBtn.style.display = "block";
+            } else {
+                undoBtn.style.display = "none";
+            }
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
