@@ -11,7 +11,10 @@ def create_scaffolding():
     for proj in config["projects"]:
         proj_id = proj["id"]
         proj_name = proj["name"]
-        proj_dir = os.path.join(base_dir, f"Proyecto_{proj_id:02d}")
+        safe_name = proj_name.replace(" ", "_").replace("(", "").replace(")", "")
+        safe_name = re.sub(r'[^\w\-\_]', '', safe_name)
+        safe_name = safe_name.replace("__", "_")
+        proj_dir = os.path.join(base_dir, f"{proj_id:02d}_{safe_name}")
         
         os.makedirs(proj_dir, exist_ok=True)
         
