@@ -1,9 +1,12 @@
-# Analizador de Gastos Personales
+# Personal Expense Analyzer / Analizador de Gastos Personales
 
-**Fase:** Cimientos
-**Descripción:** Análisis de flujo de caja y categorización de gastos.
-**KPI:** Ahorro Mensual (%)
+**Phase / Fase:** Cimientos / Foundations  
+**Description / Descripción:** Cash flow analysis & expense categorization / Análisis de flujo de caja y categorización de gastos  
+**KPI:** Monthly Savings (%) / Ahorro Mensual (%)
 
-## Guía de Ejecución
-1. Instalar dependencias: pip install -r requirements.txt
-2. Ejecutar app: streamlit run app.py
+## How to Run / Cómo Ejecutar
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```

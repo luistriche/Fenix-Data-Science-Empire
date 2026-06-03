@@ -1,43 +1,46 @@
 # 🏆 Sistema Fénix V2 — Data Science Empire
 
-**De 0 a Analista de Datos Junior.** 50 proyectos, IA local, y un ecosistema de dominio total.
+**From 0 to Junior Data Analyst / De 0 a Analista de Datos Junior.**  
+50 projects · Edge AI · Full ecosystem / 50 proyectos · IA local · Ecosistema total
 
-## Estructura
+> 📖 **Bilingual project catalog:** [PROJECTS.md](./PROJECTS.md) — English / Español
+
+## Structure / Estructura
 
 ```
-📁 00_HUB_MAESTRO/       → App Streamlit polimórfica para los 50 proyectos
-📁 01_DASHBOARD_DOMINIO/ → Dashboard HTML con localStorage (KPIs, embudo, horas)
-📁 02_PROYECTOS/         → 50 proyectos reales (Python + Streamlit + SQL + IA)
-📁 03_ASSETS/            → Masterclass, manifiestos y audios de mentoría
+📁 00_HUB_MAESTRO/       → Streamlit Hub (50 proyectos polimórficos)
+📁 01_DASHBOARD_DOMINIO/ → HTML Dashboard (localStorage KPIs)
+📁 02_PROYECTOS/         → 50 projects / 50 proyectos
+📁 03_ASSETS/            → Mentorship audio (masterclass, manifestos)
 ```
 
 ## Stack
 
-- **Python 3.12** · Streamlit · Plotly · SQLite
-- **Edge AI:** Ollama (modelos locales: Qwen, Llama, Gemma, DeepSeek)
+- **Python 3.12** · Streamlit · Plotly · SQLite · Scikit-learn
+- **Edge AI:** Ollama — Qwen, Llama, Gemma, DeepSeek
 - **Infra:** Linux Mint · edge-tts · ffmpeg
 
-## Progreso
+## Phases / Fases
 
-| Fase | Proyectos | Estado |
-|------|-----------|--------|
-| 🧱 Cimientos | 01–10 | Andamios listos |
-| ⚔️ Estrategia | 11–20 | Blueprints |
-| 🔮 Predictiva | 21–30 | Blueprints |
-| 🧠 Psico-IA | 31–40 | Blueprints |
-| 🏢 Enterprise | 41–50 | Blueprints |
+| Phase | Projects | Status |
+|-------|----------|--------|
+| 🧱 Foundations / Cimientos | 01–10 | Active |
+| ⚔️ Strategy / Estrategia | 11–20 | Blueprint |
+| 🔮 Predictive / Predictiva | 21–30 | Blueprint |
+| 🧠 Psycho-AI / Psico-IA | 31–40 | Blueprint |
+| 🏢 Enterprise | 41–50 | Blueprint |
 
-## Arranque rápido
+## Quick Start / Arranque rápido
 
 ```bash
-# Hub Maestro
-cd 00_HUB_MAESTRO
-streamlit run app.py
+# Hub Maestro (Streamlit)
+cd 00_HUB_MAESTRO && streamlit run app.py
 
-# Dashboard
-# Abrir 01_DASHBOARD_DOMINIO/index.html en el navegador
+# Dashboard — open in browser / abrir en navegador
+# 01_DASHBOARD_DOMINIO/index.html
 ```
 
 ---
 
-> *"No se trata de ser el mejor. Se trata de ser imparable."*
+> *"No se trata de ser el mejor. Se trata de ser imparable."*  
+> *"It's not about being the best. It's about being unstoppable."*
