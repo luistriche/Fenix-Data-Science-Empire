@@ -158,7 +158,29 @@
         </div>
     </div>
 
+    <!-- Gráficas -->
+    <div class="grid" style="margin-top: 20px;">
+        <div class="card">
+            <h2>📊 Embudo de Contratación</h2>
+            <canvas id="funnelChart" width="300" height="200"></canvas>
+        </div>
+        <div class="card">
+            <h2>📈 Horas de Estudio / Mes</h2>
+            <canvas id="studyChart" width="300" height="200"></canvas>
+        </div>
+        <div class="card">
+            <h2>🗓️ Días Familiares</h2>
+            <canvas id="familyChart" width="300" height="200"></canvas>
+        </div>
+        <div class="card">
+            <h2>🎯 KPIs Generales</h2>
+            <canvas id="kpiChart" width="300" height="200"></canvas>
+        </div>
+    </div>
+
     <div class="footer">SISTEMA OPERATIVO DE VIDA V2.0 | DATA-DRIVEN SUCCESS</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
         let data = JSON.parse(localStorage.getItem('fenix_data')) || {
@@ -212,6 +234,75 @@
             }
         }
 
+        let charts = {};
+
+        function initCharts() {
+            Chart.defaults.color = '#e0e0e0';
+            Chart.defaults.borderColor = '#333';
+
+            charts.funnel = new Chart(document.getElementById('funnelChart'), {
+                type: 'bar',
+                data: { labels: ['Aplicaciones', 'Entrevistas'], datasets: [{ label: 'Embudo', data: [data.apps, data.int], backgroundColor: ['#00f2ff', '#00ff88'], borderRadius: 5 }] },
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+
+            charts.study = new Chart(document.getElementById('studyChart'), {
+                type: 'line',
+                data: { labels: getStudyHistory(), datasets: [{ label: 'Horas', data: getStudyData(), borderColor: '#00f2ff', backgroundColor: 'rgba(0,242,255,0.1)', fill: true, tension: 0.4 }] },
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+
+            charts.family = new Chart(document.getElementById('familyChart'), {
+                type: 'bar',
+                data: { labels: getFamilyLabels(), datasets: [{ label: 'Días', data: getFamilyData(), backgroundColor: '#00ff88', borderRadius: 5 }] },
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+
+            charts.kpi = new Chart(document.getElementById('kpiChart'), {
+                type: 'doughnut',
+                data: { labels: ['Proyectos', 'Estudio', 'Familia'], datasets: [{ data: [data.projects.length, data.study, data.family.length], backgroundColor: ['#00f2ff', '#ffaa00', '#00ff88'], borderWidth: 0 }] },
+                options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        function getStudyHistory() {
+            return ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'];
+        }
+
+        function getStudyData() {
+            const base = data.study;
+            return [Math.round(base * 0.6), Math.round(base * 0.8), Math.round(base * 0.9), base];
+        }
+
+        function getFamilyLabels() {
+            const days = data.family.slice(-7);
+            return days.map(d => d.slice(5));
+        }
+
+        function getFamilyData() {
+            return data.family.slice(-7).map(() => 1);
+        }
+
+        function updateCharts() {
+            if (charts.funnel) {
+                charts.funnel.data.datasets[0].data = [data.apps, data.int];
+                charts.funnel.update();
+            }
+            if (charts.study) {
+                charts.study.data.datasets[0].data = getStudyData();
+                charts.study.update();
+            }
+            if (charts.family) {
+                charts.family.data.labels = getFamilyLabels();
+                charts.family.data.datasets[0].data = getFamilyData();
+                charts.family.update();
+            }
+            if (charts.kpi) {
+                charts.kpi.data.datasets[0].data = [data.projects.length, data.study, data.family.length];
+                charts.kpi.update();
+            }
+        }
+
         function updateUI() {
             // Proyectos
             if (data.projects.length > 0) {
@@ -237,7 +328,7 @@
             document.getElementById('family-days').innerText = data.family.length;
             const today = new Date().toISOString().split('T')[0];
             const btn = document.getElementById('family-btn');
-            const undoBtn = document.getElementById('family-undo-btn'); // Nuevo
+            const undoBtn = document.getElementById('family-undo-btn');
             
             if (data.family.includes(today)) {
                 document.getElementById('family-status').innerText = "¡Día de conexión completado!";
@@ -248,15 +339,17 @@
                 btn.style.display = "block";
             }
             
-            // Mostrar botón Deshacer solo si hay días registrados
             if (data.family.length > 0) {
                 undoBtn.style.display = "block";
             } else {
                 undoBtn.style.display = "none";
             }
+
+            updateCharts();
         }
 
         updateUI();
+        initCharts();
     </script>
 </body>
 </html>
